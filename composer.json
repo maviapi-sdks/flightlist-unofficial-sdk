@@ -1,0 +1,24 @@
+{
+  "name": "maviapi-sdks/flightlist-unofficial-sdk",
+  "description": "Unofficial FlightList API client",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "flightlist",
+    "flightlist-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/flightlist",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "php/"
+    ]
+  }
+}

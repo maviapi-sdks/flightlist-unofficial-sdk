@@ -1,0 +1,2183 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FlightList API",
+    "version": "2026-11-25",
+    "description": "Cheap one-way flight search across any date range — fares, schedules, airlines and per-leg flight numbers, plus airport/IATA lookup. Mirrors flightlist.io search surface.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/flightlist",
+    "termsOfService": "https://maviapi.com/terms"
+  },
+  "externalDocs": {
+    "description": "API page",
+    "url": "https://maviapi.com/apis/flightlist"
+  },
+  "servers": [
+    {
+      "url": "https://api.maviapi.com/v1/sites/flightlist"
+    }
+  ],
+  "security": [
+    {
+      "maviapiKey": []
+    }
+  ],
+  "paths": {
+    "/airports": {
+      "get": {
+        "operationId": "airports",
+        "summary": "Initial release",
+        "description": "Look up airports/cities by name to get their IATA codes, with city, country, region, coordinates and timezone.",
+        "x-credits": 1,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Airport or city name to search",
+            "schema": {
+              "type": "string"
+            },
+            "example": "istanbul"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Page size",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            },
+            "example": 5
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Page offset",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 2
+                        },
+                        "locations": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "IST"
+                              },
+                              "icao": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "LTBA"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Istanbul Airport"
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "airport"
+                              },
+                              "city": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Istanbul"
+                              },
+                              "city_code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "IST"
+                              },
+                              "country": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Turkey"
+                              },
+                              "country_code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "TR"
+                              },
+                              "region": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Western Asia"
+                              },
+                              "continent": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Asia"
+                              },
+                              "timezone": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Europe/Istanbul"
+                              },
+                              "lat": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 41.275278
+                              },
+                              "lon": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 28.751944
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "example": "https://api.tequila.kiwi.com/locations/query"
+                    },
+                    "pagination": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 2
+                        },
+                        "limit": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 5
+                        },
+                        "offset": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 2
+                        },
+                        "has_more": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": false
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/airports-v2": {
+      "get": {
+        "operationId": "airportsV2",
+        "summary": "Initial release",
+        "description": "Look up every place the flight search accepts (airports, cities, states, countries, regions, continents) by name or code, with all the matches the source holds. Use `code` or `id` as fly_from/fly_to in /search-v2.",
+        "x-credits": 1,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Place name or code to look up.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "london"
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "required": false,
+            "description": "Only these place types (comma list of: airport, city, subdivision, country, region, continent, autonomous_territory, tourist_region, special, station, bus_station). Default: every type.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "airport,city"
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "Language for place names.",
+            "schema": {
+              "type": "string",
+              "default": "en-US",
+              "enum": [
+                "en-US",
+                "de-DE",
+                "fr-FR",
+                "es-ES",
+                "it-IT",
+                "tr-TR",
+                "pt-PT",
+                "nl-NL",
+                "pl-PL",
+                "ru-RU"
+              ]
+            },
+            "example": "en-US"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Page size (max 200).",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            },
+            "example": 10
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Page offset into every match the source holds.",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "query": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "q": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "london"
+                            },
+                            "types": {
+                              "type": [
+                                "array",
+                                "null"
+                              ],
+                              "items": {
+                                "type": "string"
+                              },
+                              "example": [
+                                "airport",
+                                "city"
+                              ]
+                            }
+                          }
+                        },
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 17
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "locations": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "LHR"
+                              },
+                              "code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "LHR",
+                                "nullable": true
+                              },
+                              "icao": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "EGLL",
+                                "nullable": true
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Heathrow"
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "airport"
+                              },
+                              "city": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "London",
+                                "nullable": true
+                              },
+                              "city_code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "LON",
+                                "nullable": true
+                              },
+                              "country": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "United Kingdom",
+                                "nullable": true
+                              },
+                              "country_code": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "GB",
+                                "nullable": true
+                              },
+                              "region": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Northern Europe",
+                                "nullable": true
+                              },
+                              "continent": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Europe",
+                                "nullable": true
+                              },
+                              "timezone": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Europe/London",
+                                "nullable": true
+                              },
+                              "lat": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 51.4775,
+                                "nullable": true
+                              },
+                              "lon": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": -0.461389,
+                                "nullable": true
+                              },
+                              "rank": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 17,
+                                "nullable": true
+                              },
+                              "matches_term": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ],
+                                "example": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "https://api.tequila.kiwi.com/locations/query",
+                      "format": "uri"
+                    },
+                    "pagination": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 17
+                        },
+                        "limit": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "offset": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "has_more": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "operationId": "search",
+        "summary": "Initial release",
+        "description": "Search one-way flights between two airports/cities across a date range: price, schedules, airlines, per-leg flight numbers and a booking link.\n\nEach successful request uses 25 credits.",
+        "x-credits": 25,
+        "parameters": [
+          {
+            "name": "fly_from",
+            "in": "query",
+            "required": true,
+            "description": "Origin IATA airport or city code",
+            "schema": {
+              "type": "string"
+            },
+            "example": "LON"
+          },
+          {
+            "name": "fly_to",
+            "in": "query",
+            "required": true,
+            "description": "Destination IATA airport or city code",
+            "schema": {
+              "type": "string"
+            },
+            "example": "IST"
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "description": "Earliest departure date (yyyy-mm-dd or dd/mm/yyyy). Defaults to 7 days out.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-12-27"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "description": "Latest departure date (yyyy-mm-dd or dd/mm/yyyy). Defaults to date_from + 30 days.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027-01-03"
+          },
+          {
+            "name": "curr",
+            "in": "query",
+            "required": false,
+            "description": "Currency code",
+            "schema": {
+              "type": "string",
+              "default": "USD"
+            },
+            "example": "USD"
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "description": "Number of adult passengers",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Sort order",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "price",
+                "duration",
+                "quality",
+                "date"
+              ],
+              "default": "price"
+            },
+            "example": "price"
+          },
+          {
+            "name": "max_stopovers",
+            "in": "query",
+            "required": false,
+            "description": "Maximum stopovers per itinerary",
+            "schema": {
+              "type": "integer",
+              "default": 2
+            },
+            "example": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Page size",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            },
+            "example": 10
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Page offset",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "search_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "a1b2c3"
+                        },
+                        "currency": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "USD"
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1
+                        },
+                        "flights": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "22f51db8509d0000447bb4d8_0"
+                              },
+                              "price": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 121
+                              },
+                              "currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "USD"
+                              },
+                              "city_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "London"
+                              },
+                              "city_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Istanbul"
+                              },
+                              "airport_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "LGW"
+                              },
+                              "airport_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "SAW"
+                              },
+                              "country_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "United Kingdom"
+                              },
+                              "country_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Turkey"
+                              },
+                              "departure": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2026-07-06T21:50:00.000Z"
+                              },
+                              "arrival": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2026-07-07T05:55:00.000Z"
+                              },
+                              "duration_seconds": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 29100
+                              },
+                              "duration": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "8h 5m"
+                              },
+                              "stops": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 1
+                              },
+                              "airlines": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "string"
+                                },
+                                "example": [
+                                  "PC",
+                                  "U2"
+                                ]
+                              },
+                              "seats_available": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 3
+                              },
+                              "booking_link": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uri",
+                                "example": "https://www.kiwi.com/deep?affilid=flightlistflightlistio"
+                              },
+                              "segments": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "airline": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "U2"
+                                    },
+                                    "flight_number": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "U28569"
+                                    },
+                                    "operating_carrier": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "U2"
+                                    },
+                                    "airport_from": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "LGW"
+                                    },
+                                    "airport_to": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "DLM"
+                                    },
+                                    "city_from": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "London"
+                                    },
+                                    "city_to": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "Dalaman"
+                                    },
+                                    "departure": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "2026-07-06T21:50:00.000Z"
+                                    },
+                                    "arrival": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "2026-07-07T03:50:00.000Z"
+                                    },
+                                    "aircraft": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "A320"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri",
+                      "example": "https://api.tequila.kiwi.com/v2/search"
+                    },
+                    "pagination": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 100
+                        },
+                        "limit": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "offset": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "has_more": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    },
+    "/search-v2": {
+      "get": {
+        "operationId": "searchV2",
+        "summary": "Initial release",
+        "description": "Search flights across a date range, one way or return, to a destination or anywhere, with passengers and bags. Returns every itinerary the source holds for the query (about 1,000 one way and 2,000 return at most; narrow with dates, stops, price, cabin, airlines or one_per_city).",
+        "x-credits": 1,
+        "parameters": [
+          {
+            "name": "fly_from",
+            "in": "query",
+            "required": true,
+            "description": "Origin: IATA airport or city code, ISO country code, or an `id` from /airports-v2 (comma list allowed; `city:LON` also accepted).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "LON"
+          },
+          {
+            "name": "fly_to",
+            "in": "query",
+            "required": false,
+            "description": "Destination in the same forms as fly_from. Leave it out (or send `anywhere`) to search every destination.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "IST"
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "description": "Earliest departure date (yyyy-mm-dd or dd/mm/yyyy). Defaults to 7 days out; a past window rolls forward to today.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027-01-10"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "description": "Latest departure date. Defaults to date_from + 30 days.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027-01-20"
+          },
+          {
+            "name": "return_from",
+            "in": "query",
+            "required": false,
+            "description": "Earliest return date. Any return input makes it a return trip.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027-01-15"
+          },
+          {
+            "name": "return_to",
+            "in": "query",
+            "required": false,
+            "description": "Latest return date. Defaults to return_from.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027-01-30"
+          },
+          {
+            "name": "nights_from",
+            "in": "query",
+            "required": false,
+            "description": "Return trip: fewest nights at the destination (0-60).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 3
+          },
+          {
+            "name": "nights_to",
+            "in": "query",
+            "required": false,
+            "description": "Return trip: most nights at the destination (up to 60).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 7
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "description": "Adult passengers (1-9).",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 2
+          },
+          {
+            "name": "children",
+            "in": "query",
+            "required": false,
+            "description": "Child passengers (0-8).",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 1
+          },
+          {
+            "name": "infants",
+            "in": "query",
+            "required": false,
+            "description": "Infants on lap (at most one per adult).",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 1
+          },
+          {
+            "name": "hold_bags",
+            "in": "query",
+            "required": false,
+            "description": "Checked bags for the group (at most 2 per adult or child).",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 1
+          },
+          {
+            "name": "hand_bags",
+            "in": "query",
+            "required": false,
+            "description": "Cabin bags for the group (at most 1 per adult or child).",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 2
+          },
+          {
+            "name": "cabin",
+            "in": "query",
+            "required": false,
+            "description": "Cabin class: M economy, W premium economy, C business, F first.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "M",
+                "W",
+                "C",
+                "F"
+              ]
+            },
+            "example": "M"
+          },
+          {
+            "name": "max_stopovers",
+            "in": "query",
+            "required": false,
+            "description": "Most stops per direction (0 = direct only).",
+            "schema": {
+              "type": "integer",
+              "default": 2,
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "example": 2
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Sort order.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "price",
+                "quality",
+                "duration",
+                "date"
+              ],
+              "default": "price"
+            },
+            "example": "price"
+          },
+          {
+            "name": "curr",
+            "in": "query",
+            "required": false,
+            "description": "Currency code.",
+            "schema": {
+              "type": "string",
+              "default": "USD"
+            },
+            "example": "USD"
+          },
+          {
+            "name": "price_to",
+            "in": "query",
+            "required": false,
+            "description": "Maximum total price.",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 5000
+          },
+          {
+            "name": "max_fly_duration",
+            "in": "query",
+            "required": false,
+            "description": "Maximum flight time per direction, in hours (1-60).",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 24
+          },
+          {
+            "name": "select_airlines",
+            "in": "query",
+            "required": false,
+            "description": "Only these airlines (comma-separated 2-character codes).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "TK,PC,W6,U2,FR,BA,LS"
+          },
+          {
+            "name": "one_per_city",
+            "in": "query",
+            "required": false,
+            "description": "Keep only the cheapest itinerary per destination city: the broad view of an anywhere search.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Page size (max 200). The source holds about 1,000 itineraries one way and 2,000 return per query and has no paging of its own; narrow the query to reach rows past that.",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            },
+            "example": 10
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "Page offset into the itineraries the source returned.",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The data, as JSON.",
+            "headers": {
+              "RateLimit-Limit": {
+                "description": "Requests the key may make in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "description": "Requests left in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "description": "Seconds until the window starts again.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "x-maviapi-unknown-params": {
+                "description": "Query params this endpoint does not take, comma separated; they were ignored. Send `x-maviapi-strict: 1` to get a free `400 unknown_param` instead.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "search_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "d94720ad-f11a-496a-b822-5addeab2e30b"
+                        },
+                        "currency": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "USD"
+                        },
+                        "query": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "fly_from": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "LON"
+                            },
+                            "fly_to": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "IST"
+                            },
+                            "anywhere": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": false
+                            },
+                            "trip": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "return",
+                              "enum": [
+                                "oneway",
+                                "return",
+                                null
+                              ]
+                            },
+                            "date_from": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "10/01/2027"
+                            },
+                            "date_to": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "20/01/2027"
+                            },
+                            "return_from": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "15/01/2027",
+                              "nullable": true
+                            },
+                            "return_to": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "30/01/2027",
+                              "nullable": true
+                            },
+                            "nights_from": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 3,
+                              "nullable": true
+                            },
+                            "nights_to": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 7,
+                              "nullable": true
+                            },
+                            "passengers": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "adults": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "example": 2
+                                },
+                                "children": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "example": 1
+                                },
+                                "infants": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "example": 1
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 2084
+                        },
+                        "destinations": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 1
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "flights": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "032d008e515c0000318a87d5_0"
+                              },
+                              "price": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "example": 460
+                              },
+                              "currency": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "USD"
+                              },
+                              "fare": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "adults": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "example": 153.33
+                                  },
+                                  "children": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "example": 153.33
+                                  },
+                                  "infants": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "example": 0
+                                  }
+                                }
+                              },
+                              "city_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "London"
+                              },
+                              "city_code_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "LON"
+                              },
+                              "city_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Istanbul"
+                              },
+                              "city_code_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "IST"
+                              },
+                              "airport_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "STN"
+                              },
+                              "airport_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "SAW"
+                              },
+                              "country_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "United Kingdom"
+                              },
+                              "country_code_from": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "GB"
+                              },
+                              "country_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "Turkey"
+                              },
+                              "country_code_to": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "TR"
+                              },
+                              "departure": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2027-01-11T09:30:00.000Z"
+                              },
+                              "arrival": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2027-01-11T15:15:00.000Z"
+                              },
+                              "return_departure": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2027-01-14T11:10:00.000Z",
+                                "nullable": true
+                              },
+                              "return_arrival": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "2027-01-14T13:00:00.000Z",
+                                "nullable": true
+                              },
+                              "nights_in_dest": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 3,
+                                "nullable": true
+                              },
+                              "duration_seconds": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 13500
+                              },
+                              "duration": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "3h 45m"
+                              },
+                              "return_duration_seconds": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 14400,
+                                "nullable": true
+                              },
+                              "stops": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 0
+                              },
+                              "return_stops": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 0,
+                                "nullable": true
+                              },
+                              "airlines": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "string"
+                                },
+                                "example": [
+                                  "PC"
+                                ]
+                              },
+                              "seats_available": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "example": 9,
+                                "nullable": true
+                              },
+                              "bags_price": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "example": {
+                                  "1": 80.96
+                                }
+                              },
+                              "booking_link": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "example": "https://www.kiwi.com/deep?from=STN&to=SAW"
+                              },
+                              "segments": {
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "direction": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "outbound",
+                                      "enum": [
+                                        "outbound",
+                                        "return",
+                                        null
+                                      ]
+                                    },
+                                    "airline": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "TK"
+                                    },
+                                    "flight_number": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "TK1986"
+                                    },
+                                    "operating_carrier": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "TK"
+                                    },
+                                    "airport_from": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "LHR"
+                                    },
+                                    "airport_to": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "IST"
+                                    },
+                                    "city_from": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "London"
+                                    },
+                                    "city_to": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "Istanbul"
+                                    },
+                                    "departure": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "2027-01-11T09:30:00.000Z"
+                                    },
+                                    "arrival": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "2027-01-11T15:20:00.000Z"
+                                    },
+                                    "aircraft": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "example": "A321",
+                                      "nullable": true
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cached": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "example": false
+                    },
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "https://api.tequila.kiwi.com/v2/search",
+                      "format": "uri"
+                    },
+                    "pagination": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 2084
+                        },
+                        "limit": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "offset": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 0
+                        },
+                        "count": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "example": 10
+                        },
+                        "has_more": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/CreditLimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/AccountSuspended"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "maviapiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Your maviapi API key, sent as `Authorization: Bearer <key>`. Create one at https://maviapi.com/dashboard/keys."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Machine-readable code, e.g. `rate_limited`."
+          },
+          "message": {
+            "type": "string",
+            "description": "What went wrong, in a sentence."
+          },
+          "retryable": {
+            "type": "boolean",
+            "description": "Whether the same request may succeed later without any change. When true, wait the seconds in `Retry-After` (if sent) first."
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "A parameter is missing or cannot be used (`bad_request`), or, with the `x-maviapi-strict: 1` request header, a query param the operation does not take was sent (`unknown_param`, with the names in `params`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "bad_request",
+              "message": "Missing required query parameter: q",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "No API key was sent, or the key is invalid or revoked (`missing_api_key`, `invalid_api_key`).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "missing_api_key",
+              "message": "Provide an API key via the Authorization: Bearer <key> header.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "CreditLimitReached": {
+        "description": "The plan's credits for this period are used up.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "credit_limit_reached",
+              "message": "You've used all 1,000 credits in your Free plan for this period. Upgrade your plan for a higher allotment.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "AccountSuspended": {
+        "description": "The account that owns the key is suspended.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "account_banned",
+              "message": "Your account is suspended.",
+              "retryable": false
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests for this key (`rate_limited`), or too many at once for its plan (`concurrency_limited`). Wait the number of seconds in `Retry-After`.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "rate_limited",
+              "message": "Rate limit exceeded for this API key (600 requests a minute).",
+              "retryable": true
+            }
+          }
+        }
+      },
+      "UpstreamFailed": {
+        "description": "The source site could not be read this time. Retrying later usually works.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "scrape_failed",
+              "message": "The upstream source could not be fetched",
+              "retryable": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
