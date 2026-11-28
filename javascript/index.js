@@ -29,40 +29,56 @@ export class FlightlistClient {
   }
 
   /**
-   * Look up airports/cities by name to get their IATA codes, with city, country, region,
-   * coordinates and timezone.
-   */
-  airports(params) {
-    return this.request("/airports", params, ["q"]);
-  }
-
-  /**
-   * Look up every place the flight search accepts (airports, cities, states, countries,
-   * regions, continents) by name or code, with all the matches the source holds. Use
-   * `code` or `id` as fly_from/fly_to in /search-v2.
-   */
-  airportsV2(params) {
-    return this.request("/airports-v2", params, ["q"]);
-  }
-
-  /**
-   * Search one-way flights between two airports/cities across a date range: price,
-   * schedules, airlines, per-leg flight numbers and a booking link.
+   * Airports whose name or city matches a search term, with their IATA and ICAO codes,
+   * city and city code, country, region, continent, timezone and coordinates.
    *
-   * Each successful request uses 25 credits.
+   * Each successful request uses 5 credits.
    */
-  search(params) {
-    return this.request("/search", params, ["fly_from", "fly_to"]);
+  airports(params = {}) {
+    return this.request("/airports", params, []);
   }
 
   /**
-   * Search flights across a date range, one way or return, to a destination or anywhere,
-   * with passengers and bags. Returns every itinerary the source holds for the query
-   * (about 1,000 one way and 2,000 return at most; narrow with dates, stops, price,
-   * cabin, airlines or one_per_city).
+   * Every place the flight search accepts (airports, cities, states, countries, regions,
+   * continents, tourist regions, stations...) matching a name or code, in the source's
+   * relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
+   * /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
+   * rank and whether its name actually contains the term (`matches_term`; false for
+   * related places the source suggests).
+   *
+   * Each successful request uses 5 credits.
    */
-  searchV2(params) {
-    return this.request("/search-v2", params, ["fly_from"]);
+  airportsV2(params = {}) {
+    return this.request("/airports-v2", params, []);
+  }
+
+  /**
+   * One-way flights between two airports or cities over a range of departure dates:
+   * total price, departure and arrival (local time with UTC offset), duration, stops,
+   * airlines, seats left, a booking link and every leg with its flight number. City
+   * codes cover all of the city's airports. The list holds the first 100 itineraries for
+   * the route and dates in the chosen sort (e.g. the 100 cheapest).
+   *
+   * Each successful request uses 5 credits.
+   */
+  search(params = {}) {
+    return this.request("/search", params, []);
+  }
+
+  /**
+   * Flight itineraries over a range of dates, one way or return, to a destination or
+   * anywhere, priced for the given passengers and bags. Each itinerary has its total
+   * price (with a per-passenger split), origin and destination airport/city/country,
+   * departure and arrival times (local time with UTC offset), return times, nights at
+   * the destination, durations, stops, airlines, seats left, the price of one checked
+   * bag (`bags_price` key "1"), a booking link and every leg (direction, flight number,
+   * carrier, airports, times). The list holds every itinerary found, up to 50 per
+   * departure day; narrow with dates, stops, price, cabin, airlines or one_per_city.
+   *
+   * Each successful request uses 5 credits.
+   */
+  searchV2(params = {}) {
+    return this.request("/search-v2", params, []);
   }
 
   /** GET one endpoint path. Parameters named in the path go there, the rest in the query. */
