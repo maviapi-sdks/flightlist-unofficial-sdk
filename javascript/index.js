@@ -42,14 +42,14 @@ export class FlightlistClient {
    * Every place the flight search accepts (airports, cities, states, countries, regions,
    * continents, tourist regions, stations...) matching a name or code, in the source's
    * relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-   * /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
-   * rank and whether its name actually contains the term (`matches_term`; false for
-   * related places the source suggests).
+   * /search-flexible, plus city, country, region, continent, timezone, coordinates,
+   * popularity rank and whether its name actually contains the term (`matches_term`;
+   * false for related places the source suggests).
    *
    * Each successful request uses 5 credits.
    */
-  airportsV2(params = {}) {
-    return this.request("/airports-v2", params, []);
+  places(params = {}) {
+    return this.request("/places", params, []);
   }
 
   /**
@@ -77,8 +77,8 @@ export class FlightlistClient {
    *
    * Each successful request uses 5 credits.
    */
-  searchV2(params = {}) {
-    return this.request("/search-v2", params, []);
+  searchFlexible(params = {}) {
+    return this.request("/search-flexible", params, []);
   }
 
   /** GET one endpoint path. Parameters named in the path go there, the rest in the query. */

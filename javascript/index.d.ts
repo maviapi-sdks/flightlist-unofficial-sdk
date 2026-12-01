@@ -34,7 +34,7 @@ export interface AirportsParams {
   undefined?: string;
 }
 
-export interface AirportsV2Params {
+export interface PlacesParams {
   /**
    * place name or code to look up, e.g. "london"
    */
@@ -50,16 +50,6 @@ export interface AirportsV2Params {
    * nl-NL, pl-PL, ru-RU
    */
   "locale"?: string;
-  /**
-   * Rows in one page, 1 to 200 (default 50)
-   */
-  "limit"?: number;
-  /**
-   * Rows to skip before the page starts (default 0)
-   */
-  "offset"?: number;
-  undefined?: string;
-  undefined?: string;
   undefined?: string;
 }
 
@@ -112,11 +102,11 @@ export interface SearchParams {
   undefined?: string;
 }
 
-export interface SearchV2Params {
+export interface SearchFlexibleParams {
   /**
-   * origin: IATA airport or city code, ISO country code, or an id from /airports-v2;
-   * comma list allowed; "city:LON" / "airport:IST" force the type (a bare 3-letter code
-   * means the airport when one has it, else the city)
+   * origin: IATA airport or city code, ISO country code, or an id from /places; comma
+   * list allowed; "city:LON" / "airport:IST" force the type (a bare 3-letter code means
+   * the airport when one has it, else the city)
    */
   "fly_from"?: string;
   /**
@@ -206,16 +196,6 @@ export interface SearchV2Params {
    * keep only the cheapest itinerary per destination city
    */
   "one_per_city"?: boolean;
-  /**
-   * Rows in one page, 1 to 200 (default 50)
-   */
-  "limit"?: number;
-  /**
-   * Rows to skip before the page starts (default 0)
-   */
-  "offset"?: number;
-  undefined?: string;
-  undefined?: string;
   undefined?: string;
 }
 
@@ -241,9 +221,9 @@ export declare class FlightlistClient {
    * Every place the flight search accepts (airports, cities, states, countries, regions,
    * continents, tourist regions, stations...) matching a name or code, in the source's
    * relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-   * /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
-   * rank and whether its name actually contains the term (`matches_term`; false for
-   * related places the source suggests).
+   * /search-flexible, plus city, country, region, continent, timezone, coordinates,
+   * popularity rank and whether its name actually contains the term (`matches_term`;
+   * false for related places the source suggests).
    *
    * Each successful request uses 5 credits.
    *
@@ -254,13 +234,9 @@ export declare class FlightlistClient {
    *     special, station, bus_station (default: every type)
    *   locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
    *     it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-   *   limit (integer): Rows in one page, 1 to 200 (default 50)
-   *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
    *   undefined (string)
    */
-  airportsV2(params?: AirportsV2Params): Promise<Record<string, any>>;
+  places(params?: PlacesParams): Promise<Record<string, any>>;
   /**
    * One-way flights between two airports or cities over a range of departure dates:
    * total price, departure and arrival (local time with UTC offset), duration, stops,
@@ -305,8 +281,8 @@ export declare class FlightlistClient {
    *
    * Parameters:
    *   fly_from (string): origin: IATA airport or city code, ISO country code, or an id
-   *     from /airports-v2; comma list allowed; "city:LON" / "airport:IST" force the type
-   *     (a bare 3-letter code means the airport when one has it, else the city)
+   *     from /places; comma list allowed; "city:LON" / "airport:IST" force the type (a
+   *     bare 3-letter code means the airport when one has it, else the city)
    *   fly_to (string): destination in the same forms; leave out or send "anywhere" to
    *     search every destination
    *   date_from (string): earliest departure date, yyyy-mm-dd or dd/mm/yyyy (default:
@@ -337,11 +313,7 @@ export declare class FlightlistClient {
    *   select_airlines (string): only itineraries flown entirely by these airlines,
    *     comma-separated 2-character codes, e.g. "TK,PC"
    *   one_per_city (boolean): keep only the cheapest itinerary per destination city
-   *   limit (integer): Rows in one page, 1 to 200 (default 50)
-   *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
    *   undefined (string)
    */
-  searchV2(params?: SearchV2Params): Promise<Record<string, any>>;
+  searchFlexible(params?: SearchFlexibleParams): Promise<Record<string, any>>;
 }

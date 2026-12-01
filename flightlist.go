@@ -82,12 +82,12 @@ func (c *Client) Airports(ctx context.Context, params Params) (json.RawMessage, 
 	return c.get(ctx, "/airports", params)
 }
 
-// AirportsV2: Every place the flight search accepts (airports, cities, states, countries, regions,
+// Places: Every place the flight search accepts (airports, cities, states, countries, regions,
 // continents, tourist regions, stations...) matching a name or code, in the source's
 // relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-// /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
-// rank and whether its name actually contains the term (`matches_term`; false for
-// related places the source suggests).
+// /search-flexible, plus city, country, region, continent, timezone, coordinates,
+// popularity rank and whether its name actually contains the term (`matches_term`;
+// false for related places the source suggests).
 //
 // Each successful request uses 5 credits.
 //
@@ -99,13 +99,9 @@ func (c *Client) Airports(ctx context.Context, params Params) (json.RawMessage, 
 //     special, station, bus_station (default: every type)
 //   - locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
 //     it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-//   - limit (integer): Rows in one page, 1 to 200 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) AirportsV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/airports-v2", params)
+func (c *Client) Places(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/places", params)
 }
 
 // Search: One-way flights between two airports or cities over a range of departure dates:
@@ -140,7 +136,7 @@ func (c *Client) Search(ctx context.Context, params Params) (json.RawMessage, er
 	return c.get(ctx, "/search", params)
 }
 
-// SearchV2: Flight itineraries over a range of dates, one way or return, to a destination or
+// SearchFlexible: Flight itineraries over a range of dates, one way or return, to a destination or
 // anywhere, priced for the given passengers and bags. Each itinerary has its total
 // price (with a per-passenger split), origin and destination airport/city/country,
 // departure and arrival times (local time with UTC offset), return times, nights at
@@ -154,8 +150,8 @@ func (c *Client) Search(ctx context.Context, params Params) (json.RawMessage, er
 // Parameters:
 //
 //   - fly_from (string): origin: IATA airport or city code, ISO country code, or an id
-//     from /airports-v2; comma list allowed; "city:LON" / "airport:IST" force the type
-//     (a bare 3-letter code means the airport when one has it, else the city)
+//     from /places; comma list allowed; "city:LON" / "airport:IST" force the type (a
+//     bare 3-letter code means the airport when one has it, else the city)
 //   - fly_to (string): destination in the same forms; leave out or send "anywhere" to
 //     search every destination
 //   - date_from (string): earliest departure date, yyyy-mm-dd or dd/mm/yyyy (default:
@@ -186,13 +182,9 @@ func (c *Client) Search(ctx context.Context, params Params) (json.RawMessage, er
 //   - select_airlines (string): only itineraries flown entirely by these airlines,
 //     comma-separated 2-character codes, e.g. "TK,PC"
 //   - one_per_city (boolean): keep only the cheapest itinerary per destination city
-//   - limit (integer): Rows in one page, 1 to 200 (default 50)
-//   - offset (integer): Rows to skip before the page starts (default 0)
 //   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
-func (c *Client) SearchV2(ctx context.Context, params Params) (json.RawMessage, error) {
-	return c.get(ctx, "/search-v2", params)
+func (c *Client) SearchFlexible(ctx context.Context, params Params) (json.RawMessage, error) {
+	return c.get(ctx, "/search-flexible", params)
 }
 
 func (c *Client) get(ctx context.Context, path string, params Params, required ...string) (json.RawMessage, error) {

@@ -62,9 +62,9 @@ class FlightlistClient
      * Every place the flight search accepts (airports, cities, states, countries, regions,
      * continents, tourist regions, stations...) matching a name or code, in the source's
      * relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-     * /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
-     * rank and whether its name actually contains the term (`matches_term`; false for
-     * related places the source suggests).
+     * /search-flexible, plus city, country, region, continent, timezone, coordinates,
+     * popularity rank and whether its name actually contains the term (`matches_term`;
+     * false for related places the source suggests).
      *
      * Each successful request uses 5 credits.
      *
@@ -75,17 +75,13 @@ class FlightlistClient
      *     special, station, bus_station (default: every type)
      *   $locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
      *     it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function airportsV2(?string $q = null, ?string $types = null, ?string $locale = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function places(?string $q = null, ?string $types = null, ?string $locale = null, ?string $undefined = null): array
     {
-        return $this->get('/airports-v2', ['q' => $q, 'types' => $types, 'locale' => $locale, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/places', ['q' => $q, 'types' => $types, 'locale' => $locale, undefined => $undefined]);
     }
 
     /**
@@ -138,8 +134,8 @@ class FlightlistClient
      *
      * Parameters:
      *   $fly_from (string): origin: IATA airport or city code, ISO country code, or an
-     *     id from /airports-v2; comma list allowed; "city:LON" / "airport:IST" force the
-     *     type (a bare 3-letter code means the airport when one has it, else the city)
+     *     id from /places; comma list allowed; "city:LON" / "airport:IST" force the type
+     *     (a bare 3-letter code means the airport when one has it, else the city)
      *   $fly_to (string): destination in the same forms; leave out or send "anywhere" to
      *     search every destination
      *   $date_from (string): earliest departure date, yyyy-mm-dd or dd/mm/yyyy (default:
@@ -170,17 +166,13 @@ class FlightlistClient
      *   $select_airlines (string): only itineraries flown entirely by these airlines,
      *     comma-separated 2-character codes, e.g. "TK,PC"
      *   $one_per_city (boolean): keep only the cheapest itinerary per destination city
-     *   $limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
      *   $undefined (string)
      *
      * @return array<string, mixed>
      */
-    public function searchV2(?string $fly_from = null, ?string $fly_to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?int $nights_from = null, ?int $nights_to = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?int $hold_bags = null, ?int $hand_bags = null, ?string $cabin = null, ?int $max_stopovers = null, ?string $sort = null, ?string $curr = null, ?int $price_to = null, ?int $max_fly_duration = null, ?string $select_airlines = null, ?bool $one_per_city = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function searchFlexible(?string $fly_from = null, ?string $fly_to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?int $nights_from = null, ?int $nights_to = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?int $hold_bags = null, ?int $hand_bags = null, ?string $cabin = null, ?int $max_stopovers = null, ?string $sort = null, ?string $curr = null, ?int $price_to = null, ?int $max_fly_duration = null, ?string $select_airlines = null, ?bool $one_per_city = null, ?string $undefined = null): array
     {
-        return $this->get('/search-v2', ['fly_from' => $fly_from, 'fly_to' => $fly_to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'nights_from' => $nights_from, 'nights_to' => $nights_to, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'hold_bags' => $hold_bags, 'hand_bags' => $hand_bags, 'cabin' => $cabin, 'max_stopovers' => $max_stopovers, 'sort' => $sort, 'curr' => $curr, 'price_to' => $price_to, 'max_fly_duration' => $max_fly_duration, 'select_airlines' => $select_airlines, 'one_per_city' => $one_per_city, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search-flexible', ['fly_from' => $fly_from, 'fly_to' => $fly_to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'nights_from' => $nights_from, 'nights_to' => $nights_to, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'hold_bags' => $hold_bags, 'hand_bags' => $hand_bags, 'cabin' => $cabin, 'max_stopovers' => $max_stopovers, 'sort' => $sort, 'curr' => $curr, 'price_to' => $price_to, 'max_fly_duration' => $max_fly_duration, 'select_airlines' => $select_airlines, 'one_per_city' => $one_per_city, undefined => $undefined]);
     }
 
     /**

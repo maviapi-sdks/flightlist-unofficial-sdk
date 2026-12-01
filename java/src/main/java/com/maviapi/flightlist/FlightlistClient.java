@@ -82,9 +82,9 @@ public class FlightlistClient {
      * Every place the flight search accepts (airports, cities, states, countries, regions,
      * continents, tourist regions, stations...) matching a name or code, in the source's
      * relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-     * /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
-     * rank and whether its name actually contains the term (`matches_term`; false for
-     * related places the source suggests).
+     * /search-flexible, plus city, country, region, continent, timezone, coordinates,
+     * popularity rank and whether its name actually contains the term (`matches_term`;
+     * false for related places the source suggests).
      *
      * Each successful request uses 5 credits.
      *
@@ -95,14 +95,10 @@ public class FlightlistClient {
      *     special, station, bus_station (default: every type)
      *   locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
      *     it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-     *   limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String airportsV2(Map<String, Object> params) {
-        return get("/airports-v2", params);
+    public String places(Map<String, Object> params) {
+        return get("/places", params);
     }
 
     /**
@@ -152,8 +148,8 @@ public class FlightlistClient {
      *
      * Parameters:
      *   fly_from (string): origin: IATA airport or city code, ISO country code, or an id
-     *     from /airports-v2; comma list allowed; "city:LON" / "airport:IST" force the type
-     *     (a bare 3-letter code means the airport when one has it, else the city)
+     *     from /places; comma list allowed; "city:LON" / "airport:IST" force the type (a
+     *     bare 3-letter code means the airport when one has it, else the city)
      *   fly_to (string): destination in the same forms; leave out or send "anywhere" to
      *     search every destination
      *   date_from (string): earliest departure date, yyyy-mm-dd or dd/mm/yyyy (default:
@@ -184,14 +180,10 @@ public class FlightlistClient {
      *   select_airlines (string): only itineraries flown entirely by these airlines,
      *     comma-separated 2-character codes, e.g. "TK,PC"
      *   one_per_city (boolean): keep only the cheapest itinerary per destination city
-     *   limit (integer): Rows in one page, 1 to 200 (default 50)
-     *   offset (integer): Rows to skip before the page starts (default 0)
-     *   undefined (string)
-     *   undefined (string)
      *   undefined (string)
      */
-    public String searchV2(Map<String, Object> params) {
-        return get("/search-v2", params);
+    public String searchFlexible(Map<String, Object> params) {
+        return get("/search-flexible", params);
     }
 
     private static String first(String... values) {

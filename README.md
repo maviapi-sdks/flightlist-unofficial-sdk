@@ -153,9 +153,9 @@ Console.WriteLine(result);
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
 | [`GET /airports`](#get-airports) | Airports whose name or city matches a search term, with their IATA and ICAO codes, city and city code, country, region, continent, timezone and coordinates. | 5 |
-| [`GET /airports-v2`](#get-airports-v2) | Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. | 5 |
+| [`GET /places`](#get-places) | Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. | 5 |
 | [`GET /search`](#get-search) | One-way flights between two airports or cities over a range of departure dates: total price, departure and arrival (local time with UTC offset), duration, stops, airlines, seats left, a booking link and every leg with its flight number. | 5 |
-| [`GET /search-v2`](#get-search-v2) | Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags. | 5 |
+| [`GET /search-flexible`](#get-search-flexible) | Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags. | 5 |
 
 Try each one in the browser on the [FlightList API page](https://maviapi.com/apis/flightlist?utm_source=github&utm_medium=readme&utm_campaign=sdk-flightlist).
 
@@ -179,7 +179,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/flightlist`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/flightlist`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /airports`
 
@@ -247,23 +247,19 @@ Parameters:
 
 </details>
 
-### `GET /airports-v2`
+### `GET /places`
 
-Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. Each has an `id` and `code` usable as fly_from/fly_to in /search-v2, plus city, country, region, continent, timezone, coordinates, popularity rank and whether its name actually contains the term (`matches_term`; false for related places the source suggests).
+Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. Each has an `id` and `code` usable as fly_from/fly_to in /search-flexible, plus city, country, region, continent, timezone, coordinates, popularity rank and whether its name actually contains the term (`matches_term`; false for related places the source suggests).
 
 Each successful request uses 5 credits.
 
-Methods: `airports_v2` (Python, Ruby) · `airportsV2` (JavaScript/TypeScript, PHP, Java) · `AirportsV2` (Go) · `AirportsV2Async` (C#)
+Methods: `places` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Places` (Go) · `PlacesAsync` (C#)
 
 Parameters:
 
 - `q` (string, optional): place name or code to look up, e.g. "london". Example: `london`.
 - `types` (string, optional): only these place types, comma list of airport, city, subdivision, country, region, continent, autonomous_territory, tourist_region, special, station, bus_station (default: every type).
 - `locale` (string, optional): language for place names. One of: `en-US`, `de-DE`, `fr-FR`, `es-ES`, `it-IT`, `tr-TR`, `pt-PT`, `nl-NL`, `pl-PL`, `ru-RU`. Example: `en-US`.
-- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -310,14 +306,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }
@@ -420,17 +408,17 @@ Parameters:
 
 </details>
 
-### `GET /search-v2`
+### `GET /search-flexible`
 
 Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags. Each itinerary has its total price (with a per-passenger split), origin and destination airport/city/country, departure and arrival times (local time with UTC offset), return times, nights at the destination, durations, stops, airlines, seats left, the price of one checked bag (`bags_price` key "1"), a booking link and every leg (direction, flight number, carrier, airports, times). The list holds every itinerary found, up to 50 per departure day; narrow with dates, stops, price, cabin, airlines or one_per_city.
 
 Each successful request uses 5 credits.
 
-Methods: `search_v2` (Python, Ruby) · `searchV2` (JavaScript/TypeScript, PHP, Java) · `SearchV2` (Go) · `SearchV2Async` (C#)
+Methods: `search_flexible` (Python, Ruby) · `searchFlexible` (JavaScript/TypeScript, PHP, Java) · `SearchFlexible` (Go) · `SearchFlexibleAsync` (C#)
 
 Parameters:
 
-- `fly_from` (string, optional): origin: IATA airport or city code, ISO country code, or an id from /airports-v2; comma list allowed; "city:LON" / "airport:IST" force the type (a bare 3-letter code means the airport when one has it, else the city). Example: `LON`.
+- `fly_from` (string, optional): origin: IATA airport or city code, ISO country code, or an id from /places; comma list allowed; "city:LON" / "airport:IST" force the type (a bare 3-letter code means the airport when one has it, else the city). Example: `LON`.
 - `fly_to` (string, optional): destination in the same forms; leave out or send "anywhere" to search every destination.
 - `date_from` (string, optional): earliest departure date, yyyy-mm-dd or dd/mm/yyyy (default: 7 days from today; a past date rolls forward to today).
 - `date_to` (string, optional): latest departure date (default: date_from + 30 days).
@@ -451,10 +439,6 @@ Parameters:
 - `max_fly_duration` (integer, optional): maximum flight time per direction, in hours (1-60).
 - `select_airlines` (string, optional): only itineraries flown entirely by these airlines, comma-separated 2-character codes, e.g. "TK,PC".
 - `one_per_city` (boolean, optional): keep only the cheapest itinerary per destination city. Example: `false`.
-- `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
-- `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
 - `undefined` (string, optional)
 
 <details>
@@ -550,14 +534,6 @@ Parameters:
   },
   "cached": null,
   "source": null,
-  "pagination": {
-    "total": null,
-    "limit": null,
-    "offset": null,
-    "count": null,
-    "has_more": null,
-    "next_cursor": null
-  },
   "fetched_at": null,
   "age": null
 }

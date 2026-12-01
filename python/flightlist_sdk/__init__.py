@@ -66,14 +66,14 @@ class FlightlistClient:
         """
         return self._get("/airports", {"q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def airports_v2(self, *, q: Optional[str] = None, types: Optional[str] = None, locale: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def places(self, *, q: Optional[str] = None, types: Optional[str] = None, locale: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Every place the flight search accepts (airports, cities, states, countries, regions,
         continents, tourist regions, stations...) matching a name or code, in the source's
         relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-        /search-v2, plus city, country, region, continent, timezone, coordinates, popularity
-        rank and whether its name actually contains the term (`matches_term`; false for
-        related places the source suggests).
+        /search-flexible, plus city, country, region, continent, timezone, coordinates,
+        popularity rank and whether its name actually contains the term (`matches_term`;
+        false for related places the source suggests).
 
         Each successful request uses 5 credits.
 
@@ -84,13 +84,9 @@ class FlightlistClient:
             special, station, bus_station (default: every type)
           locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
             it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-          limit (integer): Rows in one page, 1 to 200 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/airports-v2", {"q": q, "types": types, "locale": locale, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/places", {"q": q, "types": types, "locale": locale, undefined: undefined})
 
     def search(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, curr: Optional[str] = None, adults: Optional[int] = None, sort: Optional[str] = None, max_stopovers: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
@@ -124,7 +120,7 @@ class FlightlistClient:
         """
         return self._get("/search", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "curr": curr, "adults": adults, "sort": sort, "max_stopovers": max_stopovers, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
 
-    def search_v2(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, nights_from: Optional[int] = None, nights_to: Optional[int] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, hold_bags: Optional[int] = None, hand_bags: Optional[int] = None, cabin: Optional[str] = None, max_stopovers: Optional[int] = None, sort: Optional[str] = None, curr: Optional[str] = None, price_to: Optional[int] = None, max_fly_duration: Optional[int] = None, select_airlines: Optional[str] = None, one_per_city: Optional[bool] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_flexible(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, nights_from: Optional[int] = None, nights_to: Optional[int] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, hold_bags: Optional[int] = None, hand_bags: Optional[int] = None, cabin: Optional[str] = None, max_stopovers: Optional[int] = None, sort: Optional[str] = None, curr: Optional[str] = None, price_to: Optional[int] = None, max_fly_duration: Optional[int] = None, select_airlines: Optional[str] = None, one_per_city: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Flight itineraries over a range of dates, one way or return, to a destination or
         anywhere, priced for the given passengers and bags. Each itinerary has its total
@@ -139,8 +135,8 @@ class FlightlistClient:
 
         Parameters:
           fly_from (string): origin: IATA airport or city code, ISO country code, or an id
-            from /airports-v2; comma list allowed; "city:LON" / "airport:IST" force the type
-            (a bare 3-letter code means the airport when one has it, else the city)
+            from /places; comma list allowed; "city:LON" / "airport:IST" force the type (a
+            bare 3-letter code means the airport when one has it, else the city)
           fly_to (string): destination in the same forms; leave out or send "anywhere" to
             search every destination
           date_from (string): earliest departure date, yyyy-mm-dd or dd/mm/yyyy (default:
@@ -171,13 +167,9 @@ class FlightlistClient:
           select_airlines (string): only itineraries flown entirely by these airlines,
             comma-separated 2-character codes, e.g. "TK,PC"
           one_per_city (boolean): keep only the cheapest itinerary per destination city
-          limit (integer): Rows in one page, 1 to 200 (default 50)
-          offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
           undefined (string)
         """
-        return self._get("/search-v2", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "nights_from": nights_from, "nights_to": nights_to, "adults": adults, "children": children, "infants": infants, "hold_bags": hold_bags, "hand_bags": hand_bags, "cabin": cabin, "max_stopovers": max_stopovers, "sort": sort, "curr": curr, "price_to": price_to, "max_fly_duration": max_fly_duration, "select_airlines": select_airlines, "one_per_city": one_per_city, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search-flexible", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "nights_from": nights_from, "nights_to": nights_to, "adults": adults, "children": children, "infants": infants, "hold_bags": hold_bags, "hand_bags": hand_bags, "cabin": cabin, "max_stopovers": max_stopovers, "sort": sort, "curr": curr, "price_to": price_to, "max_fly_duration": max_fly_duration, "select_airlines": select_airlines, "one_per_city": one_per_city, undefined: undefined})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}
