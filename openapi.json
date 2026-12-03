@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "FlightList API",
-    "version": "2026-12-01",
+    "version": "2026-12-02",
     "description": "Cheap one-way flight search across any date range — fares, schedules, airlines and per-leg flight numbers, plus airport/IATA lookup. Mirrors flightlist.io search surface.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/flightlist",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -347,7 +347,7 @@
       "get": {
         "operationId": "places",
         "summary": "Airports V2",
-        "description": "Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. Each has an `id` and `code` usable as fly_from/fly_to in /search-flexible, plus city, country, region, continent, timezone, coordinates, popularity rank and whether its name actually contains the term (`matches_term`; false for related places the source suggests).\n\nEach successful request uses 5 credits.",
+        "description": "Places the flight search accepts (airports, cities, countries, regions and more) matching a name or code.\n\nIn the source's relevance order. Each has an id and code usable as fly_from/fly_to in /search-flexible. matches_term is false for related places the source suggests.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -690,7 +690,7 @@
       "get": {
         "operationId": "search",
         "summary": "Search",
-        "description": "One-way flights between two airports or cities over a range of departure dates: total price, departure and arrival (local time with UTC offset), duration, stops, airlines, seats left, a booking link and every leg with its flight number. City codes cover all of the city's airports. The list holds the first 100 itineraries for the route and dates in the chosen sort (e.g. the 100 cheapest).\n\nEach successful request uses 5 credits.",
+        "description": "One-way flights between two airports or cities over a range of departure dates, with price, times, stops and booking link.\n\nCity codes cover all of the city's airports. The list holds the first 100 itineraries in the chosen sort (e.g. the 100 cheapest). Times are local with UTC offset.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1211,7 +1211,7 @@
       "get": {
         "operationId": "searchFlexible",
         "summary": "Search V2",
-        "description": "Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags. Each itinerary has its total price (with a per-passenger split), origin and destination airport/city/country, departure and arrival times (local time with UTC offset), return times, nights at the destination, durations, stops, airlines, seats left, the price of one checked bag (`bags_price` key \"1\"), a booking link and every leg (direction, flight number, carrier, airports, times). The list holds every itinerary found, up to 50 per departure day; narrow with dates, stops, price, cabin, airlines or one_per_city.\n\nEach successful request uses 5 credits.",
+        "description": "Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags.\n\nHolds every itinerary found, up to 50 per departure day; narrow with dates, stops, price, cabin, airlines or one_per_city. The price of one checked bag is in bags_price under key \"1\". Times are local with UTC offset.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {

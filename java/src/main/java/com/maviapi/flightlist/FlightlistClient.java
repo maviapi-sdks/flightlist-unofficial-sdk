@@ -79,12 +79,11 @@ public class FlightlistClient {
     }
 
     /**
-     * Every place the flight search accepts (airports, cities, states, countries, regions,
-     * continents, tourist regions, stations...) matching a name or code, in the source's
-     * relevance order. Each has an `id` and `code` usable as fly_from/fly_to in
-     * /search-flexible, plus city, country, region, continent, timezone, coordinates,
-     * popularity rank and whether its name actually contains the term (`matches_term`;
-     * false for related places the source suggests).
+     * Places the flight search accepts (airports, cities, countries, regions and more)
+     * matching a name or code.
+     *
+     * In the source's relevance order. Each has an id and code usable as fly_from/fly_to
+     * in /search-flexible. matches_term is false for related places the source suggests.
      *
      * Each successful request uses 5 credits.
      *
@@ -102,11 +101,12 @@ public class FlightlistClient {
     }
 
     /**
-     * One-way flights between two airports or cities over a range of departure dates:
-     * total price, departure and arrival (local time with UTC offset), duration, stops,
-     * airlines, seats left, a booking link and every leg with its flight number. City
-     * codes cover all of the city's airports. The list holds the first 100 itineraries for
-     * the route and dates in the chosen sort (e.g. the 100 cheapest).
+     * One-way flights between two airports or cities over a range of departure dates, with
+     * price, times, stops and booking link.
+     *
+     * City codes cover all of the city's airports. The list holds the first 100
+     * itineraries in the chosen sort (e.g. the 100 cheapest). Times are local with UTC
+     * offset.
      *
      * Each successful request uses 5 credits.
      *
@@ -136,13 +136,11 @@ public class FlightlistClient {
 
     /**
      * Flight itineraries over a range of dates, one way or return, to a destination or
-     * anywhere, priced for the given passengers and bags. Each itinerary has its total
-     * price (with a per-passenger split), origin and destination airport/city/country,
-     * departure and arrival times (local time with UTC offset), return times, nights at
-     * the destination, durations, stops, airlines, seats left, the price of one checked
-     * bag (`bags_price` key "1"), a booking link and every leg (direction, flight number,
-     * carrier, airports, times). The list holds every itinerary found, up to 50 per
-     * departure day; narrow with dates, stops, price, cabin, airlines or one_per_city.
+     * anywhere, priced for the given passengers and bags.
+     *
+     * Holds every itinerary found, up to 50 per departure day; narrow with dates, stops,
+     * price, cabin, airlines or one_per_city. The price of one checked bag is in
+     * bags_price under key "1". Times are local with UTC offset.
      *
      * Each successful request uses 5 credits.
      *

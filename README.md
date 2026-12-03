@@ -153,8 +153,8 @@ Console.WriteLine(result);
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
 | [`GET /airports`](#get-airports) | Airports whose name or city matches a search term, with their IATA and ICAO codes, city and city code, country, region, continent, timezone and coordinates. | 5 |
-| [`GET /places`](#get-places) | Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. | 5 |
-| [`GET /search`](#get-search) | One-way flights between two airports or cities over a range of departure dates: total price, departure and arrival (local time with UTC offset), duration, stops, airlines, seats left, a booking link and every leg with its flight number. | 5 |
+| [`GET /places`](#get-places) | Places the flight search accepts (airports, cities, countries, regions and more) matching a name or code. | 5 |
+| [`GET /search`](#get-search) | One-way flights between two airports or cities over a range of departure dates, with price, times, stops and booking link. | 5 |
 | [`GET /search-flexible`](#get-search-flexible) | Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags. | 5 |
 
 Try each one in the browser on the [FlightList API page](https://maviapi.com/apis/flightlist?utm_source=github&utm_medium=readme&utm_campaign=sdk-flightlist).
@@ -179,7 +179,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/flightlist`. API version 2026-12-01. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/flightlist`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /airports`
 
@@ -249,7 +249,9 @@ Parameters:
 
 ### `GET /places`
 
-Every place the flight search accepts (airports, cities, states, countries, regions, continents, tourist regions, stations...) matching a name or code, in the source's relevance order. Each has an `id` and `code` usable as fly_from/fly_to in /search-flexible, plus city, country, region, continent, timezone, coordinates, popularity rank and whether its name actually contains the term (`matches_term`; false for related places the source suggests).
+Places the flight search accepts (airports, cities, countries, regions and more) matching a name or code.
+
+In the source's relevance order. Each has an id and code usable as fly_from/fly_to in /search-flexible. matches_term is false for related places the source suggests.
 
 Each successful request uses 5 credits.
 
@@ -315,7 +317,9 @@ Parameters:
 
 ### `GET /search`
 
-One-way flights between two airports or cities over a range of departure dates: total price, departure and arrival (local time with UTC offset), duration, stops, airlines, seats left, a booking link and every leg with its flight number. City codes cover all of the city's airports. The list holds the first 100 itineraries for the route and dates in the chosen sort (e.g. the 100 cheapest).
+One-way flights between two airports or cities over a range of departure dates, with price, times, stops and booking link.
+
+City codes cover all of the city's airports. The list holds the first 100 itineraries in the chosen sort (e.g. the 100 cheapest). Times are local with UTC offset.
 
 Each successful request uses 5 credits.
 
@@ -410,7 +414,9 @@ Parameters:
 
 ### `GET /search-flexible`
 
-Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags. Each itinerary has its total price (with a per-passenger split), origin and destination airport/city/country, departure and arrival times (local time with UTC offset), return times, nights at the destination, durations, stops, airlines, seats left, the price of one checked bag (`bags_price` key "1"), a booking link and every leg (direction, flight number, carrier, airports, times). The list holds every itinerary found, up to 50 per departure day; narrow with dates, stops, price, cabin, airlines or one_per_city.
+Flight itineraries over a range of dates, one way or return, to a destination or anywhere, priced for the given passengers and bags.
+
+Holds every itinerary found, up to 50 per departure day; narrow with dates, stops, price, cabin, airlines or one_per_city. The price of one checked bag is in bags_price under key "1". Times are local with UTC offset.
 
 Each successful request uses 5 credits.
 
