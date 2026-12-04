@@ -179,7 +179,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/flightlist`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/flightlist`. API version 2026-12-03. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /airports`
 
@@ -207,9 +207,9 @@ Parameters:
     "count": 2,
     "locations": [
       {
-        "code": "IST",
-        "icao": "LTBA",
-        "name": "Istanbul Airport",
+        "code": "SAW",
+        "icao": "LTFJ",
+        "name": "Sabiha Gökçen International",
         "type": "airport",
         "city": "Istanbul",
         "city_code": "IST",
@@ -218,8 +218,8 @@ Parameters:
         "region": "Western Asia",
         "continent": "Asia",
         "timezone": "Europe/Istanbul",
-        "lat": 41.275278,
-        "lon": 28.751944
+        "lat": 40.898611,
+        "lon": 29.309167
       }
     ],
     "pagination": {
@@ -227,7 +227,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T21:08:56.289Z",
+    "fetched_at": "2026-12-03T11:48:22.744Z",
     "age": 0
   },
   "cached": null,
@@ -294,7 +294,7 @@ Parameters:
         "timezone": "Europe/London",
         "lat": 51.507351,
         "lon": -0.127758,
-        "rank": 11,
+        "rank": 12,
         "matches_term": true
       }
     ],
@@ -303,7 +303,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T21:08:57.100Z",
+    "fetched_at": "2026-12-03T11:48:22.849Z",
     "age": 0
   },
   "cached": null,
@@ -347,41 +347,41 @@ Parameters:
 ```json
 {
   "data": {
-    "search_id": "91da5e9f64ae49068a4245c8b76c2eb4",
+    "search_id": "729fd192604b4eb7bb8d541d26bf1234",
     "currency": "USD",
     "count": 100,
     "flights": [
       {
-        "id": "91da5e9f64ae49068a4245c8b76c2eb4_0",
-        "price": 71,
+        "id": "729fd192604b4eb7bb8d541d26bf1234_0",
+        "price": 81,
         "currency": "USD",
         "city_from": "London",
         "city_to": "Istanbul",
-        "airport_from": "SEN",
-        "airport_to": "SAW",
+        "airport_from": "LTN",
+        "airport_to": "IST",
         "country_from": "United Kingdom",
         "country_to": "Turkey",
-        "departure": "2026-12-31T13:05:00+00:00",
-        "arrival": "2027-01-01T01:00:00+03:00",
-        "duration_seconds": 32100,
-        "duration": "8h 55m",
+        "departure": "2027-01-06T20:00:00+00:00",
+        "arrival": "2027-01-07T09:15:00+03:00",
+        "duration_seconds": 36900,
+        "duration": "10h 15m",
         "stops": 1,
         "airlines": [
-          "U2"
+          "W6"
         ],
         "seats_available": null,
-        "booking_link": "https://www.kiwi.com/en/booking/?direct=true&locale=en&currency=usd&passengers=1-0-0&token=HZTxdVuOcv9-C9KC_SKua_kikWYeyjjUIx7A5uRWjtq30X7EbJffc5X3VR5tNJp079z48gQww_uHKlR_RG7JOM20WUnZ5hw-yNtxEa4rRfIU8768-0Zrfg1MpA7bsotnZQ-5MJ_jrHzdf8OmPHPBsU4rI26kST5GjHq4Snm9UmIgkSD-8b0Hmy2DLmDANPtAlA4Fch57tE5XGK7iaCjTTd2wcuU5mvltV1n2YNQ2-Zue-4hwSPMVks___HnR9tEn2w8c1nunGpi-G2f1mKY_Bn4g1xM5DT5wnhR8RGU8ku7rlxVwLpFx4ylPen5w3m0YyuyyzCexes6r-lHjhRzMR9U1yAfCZ4wpq_oAHPCeT7aeem_P92Kj-S9A9r1angMjX2i21Ji_pqG-UKXniPYOp1Z3JnQxISi-4CjBcAw2FawbKKcVkhH4hPGw5HsyhZwn-DfQp_tZbEWWSnb-doBuJi0664tuJo4yfbvCWoEnMDxE3ZFV5ueMZc49vGNaUGYWeyRFQfJv_7B4qdapMwbyfNAdCZYHt5XE6s_tGlszaDJ0GkQVPShPBCkeSraTvdsOrgf3oASSbVK7OU2O88uXd6W7MDceOWQH5-ZJyDRWiHipeyhv_cR0XPht3SbRyGBiagyR_TKBpBXvhJLwD-35eZ_EINhAS_RcrRFVz2kFG4W5BrxP6xyZTX0hm6RqFTgtm4YHgonaXYtruhhAY5iX21TDe7gleSM0N8WEcu_M3vrg4cksBDS2o9pOWeeUz72kyZa_aGklHhn5w_4REVT42JYfr05ii8d9n5EREfb7qUEjBH9drhEwBMUtJrH9tl9gyIPQWQQyxGjakuWlHoF9ipfV2iwx0j8vXbOYCAeJ-Ut4ePh3lYYBROBS54D-htyymm4PCXUwkqInq3SwO2r4sEuairwyoPs4ixrbzUw4mStX5gDVofhIhe6DBAKd7RElTsEw0xN9fPKi4iLfX47CRv8UV_OFiUtkVLO7-kay6MhkqWS7PAn10l8dqBeOCiRooCAcf_Lk7iWkaTQWXybPlqkbTX399wMsZxaGniqzfzE33JSTlfF_GKdl-0uqrstNyaeBPNSUT-aFFcIjK4TTUZDqlPnnQ_sQlHyHSv-OXcUvytIt-wn4k5kVRKRajmaRbD_lzzEDdbQGQvfTx1iZrjPQATu55qujI5iUzF6N_Repu5V8nW531mpZ5oAla1ZhUHbHnQeqZKdMDRzJcTghg01l1Rt2uMI9Z54wKBUZ96m2vErL1rTtSiflzA4kLI9Kw&searchType=oneWay&searchBags=0.0",
+        "booking_link": "https://www.kiwi.com/en/booking/?direct=true&locale=en&currency=usd&passengers=1-0-0&token=HbOtj0BBSaRLnN6yoQ5cS6uukmmkpI0rr_c-ImRWAtKxKmtmOx2v7CqE-wZCkNHqF-EaozFqpeGXhMrlsP7KFaI3rYkxByFCfVvkG6zX55cBMhGfd8zXJ7NEdbWgx4wrvTEzPeqk1ZEflk3Yu_17U3rNxMgik5Hg_g76dOECy4T1ITdCuOyo1EnBAsUXAtpczdl4ToYLDT5QttKx6IO46Jn3JiU9McqTeH7SGY2jdP56aHde8i3uKRRdZ9MGV8ip0pwF_myIaun0qp6mnPSPfcSf8S4gCbAoAaEay7ZxUlvFwkYnO4KjJihvf7rP81MoxwxfYuC1f7E9SMEz7zWZSnffjGQAmhFl-d7qB50tLe4L3gGoPe9S-J3PxAx6_f6M_Pn4M-ob9TKWrbd_kYC0sYq1BWuG07i2nMRSz6BoEwRk4a33VRFzCQuqdXkZPexPlYUUMsXsri0WniIXGikjEjMbmzPea61TzWvFqEkgxIGk5AGJBvltqV-LuAhs7DgsATPiy7QvwrVGa4QloDsVHtw7wcuUKHDTVMhiqSZ5tQMdeGe2pW7Asq9FKvHkYlZsQSAw3c-QETQXZ8SldOkQWxgs0TojEpaxUjpkHNG2-InOWPM-LA3aX3NoVWAxbOILJqmLHQ0SVHK6slsVUotHjOsNRYFYvmQlNBZKiGi-m_ASH5YmfEbNm1bsSRVHqh1Zydsa4DFrXgYd0VGzN-CCx8cHcaRQslZDqdrjCBRbDszkN6m8ZYI0KGv15Re4kQpv2F-o-c39Vk9h986eEbnRP8WWRF9ecKX_5a2RD9GEr3oNKutWb-MVvNxeBtjXXGLi2XCUQMW6b5ukZ51Mmi7-Ho_zcK8_GBSAnQlMdKyVOGXElZWH6KNNYLRoUR1MSlAF1L43PKcslBqQ0zXKuekvKUVglL3l5d6f2ZHzlZg31n7fcIRmFy2e--yiPR52e0sToS3JwIQqtLOkKIJz8aLcRhTZjYWIHCcxV8lntPCM4iM-chMCAkplMguxLDLet4oQITt7jvtxd0_px_xCaFVOx14jBTIO7hUirTjsMW5Mvb5oAjeI9tdn4cRoKAeZzd8_NQ7hEBrLfTtpb2YYaZ7YUdYHN4ehw9KlgqYFhe_hGWudHyQLM427baKlUuJQvkeb5CGLdDjOIggH9OWyoOvrpySuLCh43TcYGv1Qn4IM-p9q9QforWVLg79ZMIPXPQGLCTvLo0ypHIfq9DoWQLgtNNWhJCmoQrX-L2ek9DI5BCfQwQO7fYuSeHkN9GkbNxcm2Y7DJZ8DhacTk0D59dyKuhw%3D%3D&searchType=oneWay&searchBags=0.0",
         "segments": [
           {
-            "airline": "U2",
-            "flight_number": "U25709",
-            "operating_carrier": "U2",
-            "airport_from": "SEN",
-            "airport_to": "AYT",
+            "airline": "W6",
+            "flight_number": "W62206",
+            "operating_carrier": "W6",
+            "airport_from": "LTN",
+            "airport_to": "BUD",
             "city_from": "London",
-            "city_to": "Antalya",
-            "departure": "2026-12-31T13:05:00+00:00",
-            "arrival": "2026-12-31T20:10:00+03:00",
+            "city_to": "Budapest",
+            "departure": "2027-01-06T20:00:00+00:00",
+            "arrival": "2027-01-06T23:30:00+01:00",
             "aircraft": null
           }
         ]
@@ -392,7 +392,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T21:09:08.239Z",
+    "fetched_at": "2026-12-03T11:49:00.825Z",
     "age": 0
   },
   "cached": null,
@@ -453,15 +453,15 @@ Parameters:
 ```json
 {
   "data": {
-    "search_id": "7914e2a50b31457ca48abc884882b299",
+    "search_id": "84b4c28390314766a0027d9725945e36",
     "currency": "USD",
     "query": {
       "fly_from": "LON",
       "fly_to": null,
       "anywhere": true,
       "trip": "oneway",
-      "date_from": "04/12/2026",
-      "date_to": "03/01/2027",
+      "date_from": "10/12/2026",
+      "date_to": "09/01/2027",
       "return_from": null,
       "return_to": null,
       "nights_from": null,
@@ -477,54 +477,54 @@ Parameters:
     "count": 1550,
     "flights": [
       {
-        "id": "ItineraryOneWay:eyJwcm92aWRlcnMiOiJLSVdJLUJBU0lDOktJV0kiLCJyb3V0ZV9kYXRhIjoiUks6NTk2OlNUTjoxNzk2NTQyODAwOkVESToxNzk2NTQ3NjAwOmVjb25vbXk6RmFsc2U6OjpSSyIsInByaWNlIjoiMjEifQ==",
-        "price": 21,
+        "id": "ItineraryOneWay:eyJwcm92aWRlcnMiOiJLSVdJLUJBU0lDOktJV0kiLCJyb3V0ZV9kYXRhIjoiRlI6MjczODpTVE46MTc5ODczNzkwMDpCR1k6MTc5ODc0NDgwMDplY29ub215OkZhbHNlOjo6TVciLCJwcmljZSI6IjIwIn0=",
+        "price": 20,
         "currency": "USD",
         "fare": {
-          "adults": 21,
+          "adults": 20,
           "children": 0,
           "infants": 0
         },
         "city_from": "London",
         "city_code_from": "LON",
-        "city_to": "Edinburgh",
-        "city_code_to": "EDI",
+        "city_to": "Milan",
+        "city_code_to": "MIL",
         "airport_from": "STN",
-        "airport_to": "EDI",
+        "airport_to": "BGY",
         "country_from": "United Kingdom",
         "country_code_from": "GB",
-        "country_to": "United Kingdom",
-        "country_code_to": "GB",
-        "departure": "2026-12-06T07:40:00+00:00",
-        "arrival": "2026-12-06T09:00:00+00:00",
+        "country_to": "Italy",
+        "country_code_to": "IT",
+        "departure": "2026-12-31T17:25:00+00:00",
+        "arrival": "2026-12-31T20:20:00+01:00",
         "return_departure": null,
         "return_arrival": null,
         "nights_in_dest": null,
-        "duration_seconds": 4800,
-        "duration": "1h 20m",
+        "duration_seconds": 6900,
+        "duration": "1h 55m",
         "return_duration_seconds": null,
         "stops": 0,
         "return_stops": null,
         "airlines": [
-          "RK"
+          "FR"
         ],
         "seats_available": null,
         "bags_price": {
-          "1": 47.69
+          "1": 49.72
         },
-        "booking_link": "https://www.kiwi.com/en/booking/?direct=true&locale=en&currency=usd&passengers=1-0-0&token=HVtdwBcQkG_GMCsZOyZtFDUUvyZcyUS7g-Xvh8xr9i64CESsyiOGZNBjUpwKwXT1cKUOtnq0tUptpFsgjKh-hp8JiGI-cXzasIGTuXMdGARg_W-pFtBbk5w2cnfP1-Z_9BcKi5yR2y60596XJSjuu-_uPOUggNT4IoHn7KumTxV8TripEhzl-mmPH8dNHg3Uxu6gU9_p0KB7hkolNHCiBhE6h3WKkjSHIcACkChemyeC_7pRvkiqGyo74bF1ppxaExfllt_9756knGTZ71HmDGM0Y-i_fPQeIijecoalmiLXoNFRpEirgxk3gQ9Y33LqtoiFrplOr5_MJoxTjXgozwevgB8f1nA85sdyBr9eLZKboJ5NDEMQXyjIMiZ2gl5tRQTvlu1NDM4Q7ltkv_7R6jTC3jo_-_mQNlXbnF0PGo2TXbYJIy4WYHW8Ui-F4okfyrxkMdIfnDyrB-E1SPVvmTyi5P3Hq28DD3HIh7du4xOu-nDaKKQoyse1j6iCTyySnSaHSUzHxS_Mw8BM-pR3hfifFHGw_I_DHPXtlIqW4ijr5N9TmTCvZ_yMTVcijIJGoZ44v_k4CYL4KldQgOGGZacViD_gk37fu7xPjO7xfj59oiOFDW6-G1VoeSoXSLZLF39skUkXMaqZNxnl6ybmVcSko5Pv4fIerCf89ZfjzNGJGeSqjbKKAhqqyfMkSOriLczaUS2BRNOqTW7RTCOSuIC-cHYbFtOE3hiyrmzqZFB6MrhS9I4DmCvtXyZRCadGUC-nhbKT4s39IOFMhoIKFRnPbpkc4NVilPu81drn6QFTF-FaJwPb4KAq1b54VPTiDkiUyI139qmn9OpzeHNVHpiauMIx9NvQNVlSxpiUVb1k0qplU15DV7zLlk1AUqWYxwzjf8BHyABKgIjMcLdqgQ8c3Q-UeJ_h1kr7tth1FO6ue1qzXy5bi1dZcA6HL370eT2qcIbO2YzZxBF2USbrSZtlZGy14AlnaSBz-uOY4JjYKQk4yIQJkXuf07jzoBWKdQxbVAixQODvtfCXEdcz5Zjqnz-Q6FSziaTdE3cHMQtzQ5BQauLq1EUgh_idaL2C5bUm2bGcJQNbADM8fItRM_IBo1soljFZmWAMz5aBvfux8FZQQsyD2XHpK2doszmFTxYrfGYzKSXhwiDUJ_wqusw%3D%3D&searchType=oneWay&searchBags=0.0",
+        "booking_link": "https://www.kiwi.com/en/booking/?direct=true&locale=en&currency=usd&passengers=1-0-0&token=HcQkgBLYnns4GsfsMk5hqLlxKkcoLwYUxOFUkUgsGN5FuH3uisViaWwSPQDeMBpp3fs2P8QY4DWHfP71b0xh2FQEHaljk18FMMsVbx0_So5xNlz00cP43PfRsBLcYkpXgeIi0OX4JvVcZPCxha39gO0_NBQYKGV12Cikwi5PTD6wXucF6qG1vkGi3Ta4iinP1Bu2TGr0wW2yuC_beiVW0_-XFo79wssGx5-Jc7DsZ6pgRhVPoznaFzPUih0x4V_uru9w6te0oYk539t_n60t6yaVOkXun2AHKnqW8vhDhY2MG3gJ_wbziz9R_DsuofH4zBfLgutCYy-7uVXhp4M8uzFB0UUx09b_F2kdhHKkc03oXtjj13HiFSw1lGlr8tZ_N8rHKG5hhAPJHxKN6DQMcH4EkbZBoz3-B9RjTOV2U6Nmx3AHUpUXc64Ata13GgsF_0gGuIRWVlEvbZ8HGrsU0pBbiOt_gbfVxyUPVNYa4TK-1LQTTc1NHakBRv7CHAY6hdA1n3adShI1dETNJXAVuSp1q5z172j8GB75LTUtqIF8izgd1DjhUwftvygM536sqJ72_gzNVAAAdwg4Y2Uoyj6N_MVhDV0X3EFdjKE9aLr8h8_lG3SB_6f1LBiTcLeI3vsuz5dP9BWe-jDPusKjPnkBYedgJRjMqxsYrbyF0qau8uEnD0kTrD39oiax6WbWYEoJshWlW8gGm7O1i5idB5-Kls-qs620pXq2jde0y4tThKYUzpwSBwWpsa_d8N119M3cPlCwCHnaFw4HfUU2JS27aw9bJRLc3z2Wgp-HU0B9aNWoI2XvLvKuGzeM7cdUfRldCSD4nEY7lb-LkIy-IsryRKDQKfSUSVLwAV2Yl-SHNV5cxn45ngNiE5LkfMNehnQfkZJL0VNk-b82rjzhpDW0DM47LXgLCwhl4VSypTzGnJGjQeE5WXSs4rKxkJ4D1VT0u_3s46E7Q3xQZt1FuKVQopt6H6sx2TIyfOnbBVa6wijNUgP2GEpCG-DwmKK3hML1TCnING5e9rGydc4PF1SjOwpAOBvC8L3n02IZELctxpsLwn9NJirr3j5krBvBVOlynu5_jNRqAgEQQPCuLshsGON8EqWMl7jJLTxZKGKSPz3KRX0y6H8UyRAcNqVU9&searchType=oneWay&searchBags=0.0",
         "segments": [
           {
             "direction": "outbound",
-            "airline": "RK",
-            "flight_number": "RK596",
-            "operating_carrier": "RK",
+            "airline": "FR",
+            "flight_number": "FR2738",
+            "operating_carrier": "MW",
             "airport_from": "STN",
-            "airport_to": "EDI",
+            "airport_to": "BGY",
             "city_from": "London",
-            "city_to": "Edinburgh",
-            "departure": "2026-12-06T07:40:00+00:00",
-            "arrival": "2026-12-06T09:00:00+00:00",
+            "city_to": "Milan",
+            "departure": "2026-12-31T17:25:00+00:00",
+            "arrival": "2026-12-31T20:20:00+01:00",
             "aircraft": null
           }
         ]
@@ -535,7 +535,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-27T21:09:13.434Z",
+    "fetched_at": "2026-12-03T11:49:05.775Z",
     "age": 0
   },
   "cached": null,
