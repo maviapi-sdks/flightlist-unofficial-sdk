@@ -49,7 +49,7 @@ class FlightlistClient:
         self.base_url = root.rstrip("/") + "/v1/sites/flightlist"
         self.timeout = timeout
 
-    def airports(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def airports(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Airports whose name or city matches a search term, with their IATA and ICAO codes,
         city and city code, country, region, continent, timezone and coordinates.
@@ -60,13 +60,21 @@ class FlightlistClient:
           q (string): airport or city name to search, e.g. "istanbul"
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/airports", {"q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/airports", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def places(self, *, q: Optional[str] = None, types: Optional[str] = None, locale: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def places(self, *, q: Optional[str] = None, types: Optional[str] = None, locale: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Places the flight search accepts (airports, cities, countries, regions and more)
         matching a name or code.
@@ -83,11 +91,13 @@ class FlightlistClient:
             special, station, bus_station (default: every type)
           locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
             it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/places", {"q": q, "types": types, "locale": locale, undefined: undefined})
+        return self._get("/places", {"q": q, "types": types, "locale": locale, "max_age": max_age})
 
-    def search(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, curr: Optional[str] = None, adults: Optional[int] = None, sort: Optional[str] = None, max_stopovers: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, curr: Optional[str] = None, adults: Optional[int] = None, sort: Optional[str] = None, max_stopovers: Optional[int] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         One-way flights between two airports or cities over a range of departure dates, with
         price, times, stops and booking link.
@@ -114,13 +124,21 @@ class FlightlistClient:
           max_stopovers (integer): most stopovers per itinerary (0 = direct only)
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "curr": curr, "adults": adults, "sort": sort, "max_stopovers": max_stopovers, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/search", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "curr": curr, "adults": adults, "sort": sort, "max_stopovers": max_stopovers, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def search_flexible(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, nights_from: Optional[int] = None, nights_to: Optional[int] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, hold_bags: Optional[int] = None, hand_bags: Optional[int] = None, cabin: Optional[str] = None, max_stopovers: Optional[int] = None, sort: Optional[str] = None, curr: Optional[str] = None, price_to: Optional[int] = None, max_fly_duration: Optional[int] = None, select_airlines: Optional[str] = None, one_per_city: Optional[bool] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def search_flexible(self, *, fly_from: Optional[str] = None, fly_to: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, return_from: Optional[str] = None, return_to: Optional[str] = None, nights_from: Optional[int] = None, nights_to: Optional[int] = None, adults: Optional[int] = None, children: Optional[int] = None, infants: Optional[int] = None, hold_bags: Optional[int] = None, hand_bags: Optional[int] = None, cabin: Optional[str] = None, max_stopovers: Optional[int] = None, sort: Optional[str] = None, curr: Optional[str] = None, price_to: Optional[int] = None, max_fly_duration: Optional[int] = None, select_airlines: Optional[str] = None, one_per_city: Optional[bool] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Flight itineraries over a range of dates, one way or return, to a destination or
         anywhere, priced for the given passengers and bags.
@@ -165,9 +183,11 @@ class FlightlistClient:
           select_airlines (string): only itineraries flown entirely by these airlines,
             comma-separated 2-character codes, e.g. "TK,PC"
           one_per_city (boolean): keep only the cheapest itinerary per destination city
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/search-flexible", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "nights_from": nights_from, "nights_to": nights_to, "adults": adults, "children": children, "infants": infants, "hold_bags": hold_bags, "hand_bags": hand_bags, "cabin": cabin, "max_stopovers": max_stopovers, "sort": sort, "curr": curr, "price_to": price_to, "max_fly_duration": max_fly_duration, "select_airlines": select_airlines, "one_per_city": one_per_city, undefined: undefined})
+        return self._get("/search-flexible", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "nights_from": nights_from, "nights_to": nights_to, "adults": adults, "children": children, "infants": infants, "hold_bags": hold_bags, "hand_bags": hand_bags, "cabin": cabin, "max_stopovers": max_stopovers, "sort": sort, "curr": curr, "price_to": price_to, "max_fly_duration": max_fly_duration, "select_airlines": select_airlines, "one_per_city": one_per_city, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

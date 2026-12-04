@@ -47,15 +47,23 @@ class FlightlistClient
      *   $q (string): airport or city name to search, e.g. "istanbul"
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function airports(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function airports(?string $q = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/airports', ['q' => $q, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/airports', ['q' => $q, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -74,13 +82,15 @@ class FlightlistClient
      *     special, station, bus_station (default: every type)
      *   $locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
      *     it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function places(?string $q = null, ?string $types = null, ?string $locale = null, ?string $undefined = null): array
+    public function places(?string $q = null, ?string $types = null, ?string $locale = null, ?int $max_age = null): array
     {
-        return $this->get('/places', ['q' => $q, 'types' => $types, 'locale' => $locale, undefined => $undefined]);
+        return $this->get('/places', ['q' => $q, 'types' => $types, 'locale' => $locale, 'max_age' => $max_age]);
     }
 
     /**
@@ -109,15 +119,23 @@ class FlightlistClient
      *   $max_stopovers (integer): most stopovers per itinerary (0 = direct only)
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function search(?string $fly_from = null, ?string $fly_to = null, ?string $date_from = null, ?string $date_to = null, ?string $curr = null, ?int $adults = null, ?string $sort = null, ?int $max_stopovers = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function search(?string $fly_from = null, ?string $fly_to = null, ?string $date_from = null, ?string $date_to = null, ?string $curr = null, ?int $adults = null, ?string $sort = null, ?int $max_stopovers = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/search', ['fly_from' => $fly_from, 'fly_to' => $fly_to, 'date_from' => $date_from, 'date_to' => $date_to, 'curr' => $curr, 'adults' => $adults, 'sort' => $sort, 'max_stopovers' => $max_stopovers, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/search', ['fly_from' => $fly_from, 'fly_to' => $fly_to, 'date_from' => $date_from, 'date_to' => $date_to, 'curr' => $curr, 'adults' => $adults, 'sort' => $sort, 'max_stopovers' => $max_stopovers, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -164,13 +182,15 @@ class FlightlistClient
      *   $select_airlines (string): only itineraries flown entirely by these airlines,
      *     comma-separated 2-character codes, e.g. "TK,PC"
      *   $one_per_city (boolean): keep only the cheapest itinerary per destination city
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function searchFlexible(?string $fly_from = null, ?string $fly_to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?int $nights_from = null, ?int $nights_to = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?int $hold_bags = null, ?int $hand_bags = null, ?string $cabin = null, ?int $max_stopovers = null, ?string $sort = null, ?string $curr = null, ?int $price_to = null, ?int $max_fly_duration = null, ?string $select_airlines = null, ?bool $one_per_city = null, ?string $undefined = null): array
+    public function searchFlexible(?string $fly_from = null, ?string $fly_to = null, ?string $date_from = null, ?string $date_to = null, ?string $return_from = null, ?string $return_to = null, ?int $nights_from = null, ?int $nights_to = null, ?int $adults = null, ?int $children = null, ?int $infants = null, ?int $hold_bags = null, ?int $hand_bags = null, ?string $cabin = null, ?int $max_stopovers = null, ?string $sort = null, ?string $curr = null, ?int $price_to = null, ?int $max_fly_duration = null, ?string $select_airlines = null, ?bool $one_per_city = null, ?int $max_age = null): array
     {
-        return $this->get('/search-flexible', ['fly_from' => $fly_from, 'fly_to' => $fly_to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'nights_from' => $nights_from, 'nights_to' => $nights_to, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'hold_bags' => $hold_bags, 'hand_bags' => $hand_bags, 'cabin' => $cabin, 'max_stopovers' => $max_stopovers, 'sort' => $sort, 'curr' => $curr, 'price_to' => $price_to, 'max_fly_duration' => $max_fly_duration, 'select_airlines' => $select_airlines, 'one_per_city' => $one_per_city, undefined => $undefined]);
+        return $this->get('/search-flexible', ['fly_from' => $fly_from, 'fly_to' => $fly_to, 'date_from' => $date_from, 'date_to' => $date_to, 'return_from' => $return_from, 'return_to' => $return_to, 'nights_from' => $nights_from, 'nights_to' => $nights_to, 'adults' => $adults, 'children' => $children, 'infants' => $infants, 'hold_bags' => $hold_bags, 'hand_bags' => $hand_bags, 'cabin' => $cabin, 'max_stopovers' => $max_stopovers, 'sort' => $sort, 'curr' => $curr, 'price_to' => $price_to, 'max_fly_duration' => $max_fly_duration, 'select_airlines' => $select_airlines, 'one_per_city' => $one_per_city, 'max_age' => $max_age]);
     }
 
     /**

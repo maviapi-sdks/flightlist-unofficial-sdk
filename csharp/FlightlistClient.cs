@@ -49,9 +49,17 @@ public class FlightlistClient
     //   q (string): airport or city name to search, e.g. "istanbul"
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> AirportsAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/airports", parameters, cancellationToken);
 
@@ -70,7 +78,9 @@ public class FlightlistClient
     //     special, station, bus_station (default: every type)
     //   locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
     //     it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> PlacesAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/places", parameters, cancellationToken);
 
@@ -99,9 +109,17 @@ public class FlightlistClient
     //   max_stopovers (integer): most stopovers per itinerary (0 = direct only)
     //   limit (integer): Rows in one page, 1 to 200 (default 50)
     //   offset (integer): Rows to skip before the page starts (default 0)
-    //   undefined (string)
-    //   undefined (string)
-    //   undefined (string)
+    //   fields (string): Row fields to keep in a list answer, comma separated (at most
+    //     50). A dot reaches into an object, or into each object of an array (venue.city).
+    //     A name no row has is a 400 that lists the fields a row has
+    //   cursor (string): pagination.next_cursor of the previous page, sent with the same
+    //     other params: the next page of the same stored copy of the list, so a walk never
+    //     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+    //     for other params is 400 invalid_cursor; a copy that is gone is 410
+    //     cursor_expired (start again without cursor)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> SearchAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search", parameters, cancellationToken);
 
@@ -148,7 +166,9 @@ public class FlightlistClient
     //   select_airlines (string): only itineraries flown entirely by these airlines,
     //     comma-separated 2-character codes, e.g. "TK,PC"
     //   one_per_city (boolean): keep only the cheapest itinerary per destination city
-    //   undefined (string)
+    //   max_age (integer): Serve a stored answer only when it was read at most this many
+    //     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    //     other value is 400 invalid_max_age
     public Task<JsonElement> SearchFlexibleAsync(IDictionary<string, object?> parameters, CancellationToken cancellationToken = default) =>
         GetAsync("/search-flexible", parameters, cancellationToken);
 
