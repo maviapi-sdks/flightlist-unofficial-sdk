@@ -56,6 +56,10 @@ class FlightlistClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           q (string): airport or city name to search, e.g. "istanbul"
           limit (integer): Rows in one page, 1 to 200 (default 50)
@@ -69,8 +73,9 @@ class FlightlistClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/airports", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -84,6 +89,10 @@ class FlightlistClient:
 
         Each successful request uses 5 credits.
 
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
+
         Parameters:
           q (string): place name or code to look up, e.g. "london"
           types (string): only these place types, comma list of airport, city,
@@ -92,8 +101,9 @@ class FlightlistClient:
           locale (string): language for place names. One of: en-US, de-DE, fr-FR, es-ES,
             it-IT, tr-TR, pt-PT, nl-NL, pl-PL, ru-RU
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/places", {"q": q, "types": types, "locale": locale, "max_age": max_age})
 
@@ -107,6 +117,10 @@ class FlightlistClient:
         offset.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           fly_from (string): origin IATA airport or city code, e.g. "LON" (a code shared
@@ -133,8 +147,9 @@ class FlightlistClient:
             for other params is 400 invalid_cursor; a copy that is gone is 410
             cursor_expired (start again without cursor)
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/search", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "curr": curr, "adults": adults, "sort": sort, "max_stopovers": max_stopovers, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
@@ -148,6 +163,10 @@ class FlightlistClient:
         bags_price under key "1". Times are local with UTC offset.
 
         Each successful request uses 5 credits.
+
+        An answer is kept up to 6 hours and given again to the same request; `age` (or the
+        `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+        `max_age=0` to read the site now.
 
         Parameters:
           fly_from (string): origin: IATA airport or city code, ISO country code, or an id
@@ -184,8 +203,9 @@ class FlightlistClient:
             comma-separated 2-character codes, e.g. "TK,PC"
           one_per_city (boolean): keep only the cheapest itinerary per destination city
           max_age (integer): Serve a stored answer only when it was read at most this many
-            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-            other value is 400 invalid_max_age
+            seconds ago (0 to 86400); older, the site is read again. Without it a stored
+            answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+            refresh=true. Any other value is 400 invalid_max_age
         """
         return self._get("/search-flexible", {"fly_from": fly_from, "fly_to": fly_to, "date_from": date_from, "date_to": date_to, "return_from": return_from, "return_to": return_to, "nights_from": nights_from, "nights_to": nights_to, "adults": adults, "children": children, "infants": infants, "hold_bags": hold_bags, "hand_bags": hand_bags, "cabin": cabin, "max_stopovers": max_stopovers, "sort": sort, "curr": curr, "price_to": price_to, "max_fly_duration": max_fly_duration, "select_airlines": select_airlines, "one_per_city": one_per_city, "max_age": max_age})
 

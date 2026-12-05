@@ -33,6 +33,10 @@ export class FlightlistClient {
    * city and city code, country, region, continent, timezone and coordinates.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   airports(params = {}) {
     return this.request("/airports", params, []);
@@ -46,6 +50,10 @@ export class FlightlistClient {
    * in /search-flexible. matches_term is false for related places the source suggests.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   places(params = {}) {
     return this.request("/places", params, []);
@@ -60,6 +68,10 @@ export class FlightlistClient {
    * offset.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   search(params = {}) {
     return this.request("/search", params, []);
@@ -74,6 +86,10 @@ export class FlightlistClient {
    * bags_price under key "1". Times are local with UTC offset.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   searchFlexible(params = {}) {
     return this.request("/search-flexible", params, []);
